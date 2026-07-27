@@ -178,6 +178,7 @@
         letter-spacing: 0.12em;
         text-transform: uppercase;
         transition: 0.2s;
+        white-space: nowrap;
       }
       .sell-btn:hover {
         background: var(--rose-dark);
@@ -202,6 +203,7 @@
         font-size: 22px;
         color: var(--charcoal);
         outline: none;
+        min-width: 0;
       }
       .searchbar input::placeholder {
         color: #c9b9b1;
@@ -718,19 +720,77 @@
         border: 1px solid var(--line);
         padding: 34px;
       }
-      .steps {
+
+      /* stepper */
+      .stepper {
         display: flex;
-        gap: 8px;
-        margin-bottom: 26px;
+        align-items: center;
+        margin-bottom: 30px;
       }
-      .steps div {
-        flex: 1;
-        height: 3px;
-        background: var(--line);
+      .stp {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 12px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--muted);
       }
-      .steps div.on {
+      .stp .num {
+        width: 30px;
+        height: 30px;
+        border-radius: 999px;
+        border: 1.5px solid var(--line);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 13px;
+        transition: 0.2s;
+      }
+      .stp.on {
+        color: var(--charcoal);
+        font-weight: 600;
+      }
+      .stp.on .num {
         background: var(--rose);
+        border-color: var(--rose);
+        color: #fff;
       }
+      .stp.done .num {
+        background: var(--charcoal);
+        border-color: var(--charcoal);
+        color: #fff;
+      }
+      .stp-line {
+        flex: 1;
+        height: 1.5px;
+        background: var(--line);
+        margin: 0 16px;
+        position: relative;
+      }
+      .stp-line i {
+        position: absolute;
+        left: 0;
+        top: 0;
+        height: 100%;
+        width: 0;
+        background: var(--rose);
+        transition: width 0.35s;
+      }
+      .step-nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        margin-top: 26px;
+        border-top: 1px solid var(--line);
+        padding-top: 22px;
+      }
+      .step-nav .btn {
+        min-width: 160px;
+        text-align: center;
+      }
+
       .field {
         margin-bottom: 18px;
       }
@@ -777,7 +837,6 @@
         margin-top: 4px;
       }
 
-      /* upload slots */
       .photo-grid {
         display: grid;
         grid-template-columns: repeat(4, 1fr);
@@ -1036,16 +1095,24 @@
         .photo-grid {
           grid-template-columns: repeat(2, 1fr);
         }
-        .mobile-links {
-          display: flex !important;
+        .step-nav {
+          flex-direction: column-reverse;
+        }
+        .step-nav .btn {
+          width: 100%;
         }
       }
+
+      /* mobile dropdown menu — hidden until the hamburger toggles .open */
       .mobile-links {
         display: none;
         flex-direction: column;
         gap: 2px;
         border-top: 1px solid var(--line);
         padding: 8px 0;
+      }
+      .mobile-links.open {
+        display: flex;
       }
       .mobile-links a {
         padding: 12px 4px;
@@ -1064,7 +1131,9 @@
     <header>
       <div class="wrap">
         <nav class="nav">
-          <button class="burger" onclick="toggleMobile()" aria-label="Menu">&#9776;</button>
+          <button class="burger" onclick="toggleMobile()" aria-label="Menu" aria-expanded="false">
+            &#9776;
+          </button>
           <a
             href="#"
             onclick="
@@ -1146,7 +1215,7 @@
               </svg>
               <span class="cnt" id="favCount">0</span>
             </button>
-            <button class="sell-btn" onclick="go('sell')">Sell an item</button>
+            <button class="sell-btn" onclick="openSell()">Sell an item</button>
           </div>
         </nav>
         <div class="mobile-links" id="mobileLinks">
@@ -1252,13 +1321,13 @@
               </p>
               <div class="hero-cta">
                 <button class="btn" onclick="scrollToGrid()">Shop the edit</button>
-                <button class="btn ghost" onclick="go('sell')">Sell your pieces</button>
+                <button class="btn ghost" onclick="openSell()">Sell your pieces</button>
               </div>
             </div>
             <div class="hero-art">
               <img
-                src="https://images.unsplash.com/photo-1609357605129-26f69add5d6e?auto=format&fit=crop&w=900&q=75"
-                alt="Woman in a flowing dress"
+                src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=900&q=75"
+                alt="A rail of preloved dresses"
               />
               <span class="tag">The Realisation edit · New in</span>
             </div>
@@ -1383,77 +1452,90 @@
           <span class="label">Turn your wardrobe into cash</span>
           <h1>List a piece in minutes</h1>
           <p>
-            Photograph it, add a few details, set your price. We verify, you get paid when it sells
-            — with free pickup in metros.
+            Two quick steps: add your photos, then the details. We verify, you get paid when it
+            sells — with free pickup in metros.
           </p>
         </div>
+
         <form class="form" id="sellForm" onsubmit="submitSell(event)">
-          <div class="steps">
-            <div class="on"></div>
-            <div class="on"></div>
-            <div class="on"></div>
+          <div class="stepper">
+            <div class="stp on" id="stp1"><span class="num">1</span><span>Photos</span></div>
+            <div class="stp-line"><i id="stpProg"></i></div>
+            <div class="stp" id="stp2"><span class="num">2</span><span>Details</span></div>
           </div>
 
-          <div class="field">
-            <label>Photos <span class="req-star">*</span></label>
-            <p class="form-note" style="margin: 0 0 12px">
-              Front, back, tag and any flaw are required — clear photos sell faster. Add extra
-              angles below if you like.
-            </p>
-            <div class="photo-grid" id="photoGrid"></div>
-            <div class="extra-label">Extra photos <span>(optional)</span></div>
-            <div class="photo-grid" id="extraGrid"></div>
+          <!-- STEP 1 · PHOTOS -->
+          <div id="panel1">
+            <div class="field">
+              <label>Photos <span class="req-star">*</span></label>
+              <p class="form-note" style="margin: 0 0 12px">
+                Front, back, tag and any flaw are required — clear photos of the item itself sell
+                faster. Add extra angles below if you like.
+              </p>
+              <div class="photo-grid" id="photoGrid"></div>
+              <div class="extra-label">Extra photos <span>(optional)</span></div>
+              <div class="photo-grid" id="extraGrid"></div>
+            </div>
+            <div class="step-nav">
+              <span></span>
+              <button type="button" class="btn" onclick="goStep(2)">
+                Next: item details &rarr;
+              </button>
+            </div>
           </div>
 
-          <div class="two">
-            <div class="field">
-              <label>Category <span class="req-star">*</span></label
-              ><select id="sCat" required></select>
+          <!-- STEP 2 · DETAILS -->
+          <div id="panel2" class="hidden">
+            <div class="two">
+              <div class="field">
+                <label>Category <span class="req-star">*</span></label
+                ><select id="sCat" required></select>
+              </div>
+              <div class="field">
+                <label>Brand <span class="req-star">*</span></label
+                ><input id="sBrand" placeholder="e.g. Fabindia, Zara, W" required />
+              </div>
+            </div>
+            <div class="two">
+              <div class="field">
+                <label>Size <span class="req-star">*</span></label
+                ><input id="sSize" placeholder="e.g. M, 38, Free" required />
+              </div>
+              <div class="field">
+                <label>Condition <span class="req-star">*</span></label>
+                <select id="sCond" required>
+                  <option>New with tags</option>
+                  <option>Excellent</option>
+                  <option>Good</option>
+                  <option>Well-loved</option>
+                </select>
+              </div>
             </div>
             <div class="field">
-              <label>Brand <span class="req-star">*</span></label
-              ><input id="sBrand" placeholder="e.g. Fabindia, Zara, W" required />
-            </div>
-          </div>
-          <div class="two">
-            <div class="field">
-              <label>Size <span class="req-star">*</span></label
-              ><input id="sSize" placeholder="e.g. M, 38, Free" required />
+              <label>Title <span class="req-star">*</span></label
+              ><input id="sTitle" placeholder="e.g. Olive belted midi dress" required />
             </div>
             <div class="field">
-              <label>Condition <span class="req-star">*</span></label>
-              <select id="sCond" required>
-                <option>New with tags</option>
-                <option>Excellent</option>
-                <option>Good</option>
-                <option>Well-loved</option>
-              </select>
+              <label>Description</label
+              ><textarea
+                id="sDesc"
+                placeholder="Tell buyers about the fabric, fit, why you loved it, any flaws…"
+              ></textarea>
             </div>
-          </div>
-          <div class="field">
-            <label>Title <span class="req-star">*</span></label
-            ><input id="sTitle" placeholder="e.g. Ivory tiered cotton midi" required />
-          </div>
-          <div class="field">
-            <label>Description</label
-            ><textarea
-              id="sDesc"
-              placeholder="Tell buyers about the fabric, fit, why you loved it, any flaws…"
-            ></textarea>
-          </div>
-          <div class="two">
-            <div class="field">
-              <label>Your price (₹) <span class="req-star">*</span></label
-              ><input id="sPrice" type="number" min="1" placeholder="e.g. 1200" required />
+            <div class="two">
+              <div class="field">
+                <label>Your price (₹) <span class="req-star">*</span></label
+                ><input id="sPrice" type="number" min="1" placeholder="e.g. 1200" required />
+              </div>
+              <div class="field">
+                <label>Original retail (₹, optional)</label
+                ><input id="sOrig" type="number" min="1" placeholder="e.g. 3500" />
+              </div>
             </div>
-            <div class="field">
-              <label>Original retail (₹, optional)</label
-              ><input id="sOrig" type="number" min="1" placeholder="e.g. 3500" />
+            <div class="step-nav">
+              <button type="button" class="btn ghost" onclick="goStep(1)">&larr; Back</button>
+              <button type="submit" class="btn">Save &amp; publish</button>
             </div>
-          </div>
-          <button class="btn" type="submit" style="width: 100%">Publish listing</button>
-          <div class="form-note" style="text-align: center; margin-top: 12px">
-            By publishing you agree to our seller terms &amp; verification check.
           </div>
         </form>
 
@@ -1545,7 +1627,7 @@
                 <a
                   href="#"
                   onclick="
-                    go('sell');
+                    openSell();
                     return false;
                   "
                   >List an item</a
@@ -1555,7 +1637,7 @@
                 <a
                   href="#"
                   onclick="
-                    go('sell');
+                    openSell();
                     return false;
                   "
                   >How it works</a
@@ -1588,15 +1670,15 @@
       /* ---------------- image helper ---------------- */
       const IMG = (id, w = 800) =>
         `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=75`;
-      const gallery = (url) => [url, url + "&crop=top", url + "&crop=bottom"]; // simulate multiple angles for seeded items
+      const gallery = (url) => [url, url + "&crop=top", url + "&crop=bottom"];
 
-      /* ---------------- data ---------------- */
+      /* ---------------- data (garment-only / seller-style photos) ---------------- */
       const CATEGORIES = [
-        { name: "Dresses", img: IMG("1539008835657-9e8e9680c956", 400) },
-        { name: "Tops", img: IMG("1515886657613-9f3515b0c78f", 400) },
-        { name: "Ethnic Wear", img: IMG("1610030469983-98e550d6193c", 400) },
-        { name: "Occasion Wear", img: IMG("1595777457583-95e059d581b8", 400) },
-        { name: "Maternity", img: IMG("1609357605129-26f69add5d6e", 400) },
+        { name: "Dresses", img: IMG("1618932260643-eee4a2f652a6", 400) },
+        { name: "Tops", img: IMG("1489987707025-afc232f7ea0f", 400) },
+        { name: "Ethnic Wear", img: IMG("1434389677669-e08b4cac3105", 400) },
+        { name: "Occasion Wear", img: IMG("1445205170230-053b83016050", 400) },
+        { name: "Maternity", img: IMG("1556905055-8f358a7a47b2", 400) },
         { name: "Accessories", img: IMG("1584917865442-de89df76afd3", 400) },
       ];
       const SELLERS = [
@@ -1609,92 +1691,106 @@
       let PRODUCTS = [
         {
           id: 1,
-          brand: "Realisation Par",
-          title: "Powder-blue wrap midi dress",
+          brand: "& Other Stories",
+          title: "Olive belted midi dress",
           cat: "Dresses",
-          img: IMG("1539008835657-9e8e9680c956"),
-          size: "S",
+          img: IMG("1618932260643-eee4a2f652a6"),
+          size: "M",
           cond: "Excellent",
           price: 1450,
           orig: 4200,
           seller: 0,
-          colour: "Powder blue",
-          desc: "A breezy wrap midi in soft brushed cotton. Worn a handful of summer evenings and kept beautifully — no marks, no bobbling. Ties at the waist for an easy, romantic drape.",
+          colour: "Olive",
+          desc: "A softly belted midi in olive crepe — photographed on the hanger just as it hangs in my wardrobe. Worn a couple of times, no marks. Ties to flatter the waist.",
         },
         {
           id: 2,
-          brand: "& Other Stories",
-          title: "Rose-print tea dress",
+          brand: "Vero Moda",
+          title: "Ivory tiered cotton midi",
           cat: "Dresses",
-          img: IMG("1572804013309-59a88b7e92f1"),
-          size: "M",
+          img: IMG("1490481651871-ab68de25d43d"),
+          size: "S",
           cond: "Good",
           price: 1100,
           orig: 3400,
           seller: 2,
-          colour: "Rose print",
-          desc: "A belted tea dress in painterly rose crepe. Flattering surplice neckline. A tiny thread pull inside the waist tie — invisible worn.",
+          colour: "Ivory",
+          desc: "Breezy tiered cotton midi in ivory. Lived-in softness, one tiny mark near the hem (pictured). Perfect for warm days.",
         },
         {
           id: 3,
-          brand: "Mango",
-          title: "Blush floral maxi dress",
-          cat: "Dresses",
-          img: IMG("1622122201714-77da0ca8e5d2"),
+          brand: "Levi's",
+          title: "Chambray denim shirt",
+          cat: "Tops",
+          img: IMG("1596755094514-f87e34085b2c"),
           size: "M",
-          cond: "Excellent",
-          price: 1650,
-          orig: 4500,
-          seller: 3,
-          colour: "Blush floral",
-          desc: "Full-skirted floral maxi with a fitted bodice — pure occasion romance. Worn once to a garden party, dry-cleaned since.",
-        },
-        {
-          id: 4,
-          brand: "Zara",
-          title: "Marigold linen co-ord set",
-          cat: "Tops",
-          img: IMG("1515886657613-9f3515b0c78f"),
-          size: "S",
-          cond: "Good",
-          price: 980,
-          orig: 2400,
-          seller: 4,
-          colour: "Marigold",
-          desc: "Cropped top and easy trousers in warm marigold linen. Lived-in softness at the cuffs. Wear together or split them across your wardrobe.",
-        },
-        {
-          id: 5,
-          brand: "H&M",
-          title: "Oatmeal cable-knit jumper",
-          cat: "Tops",
-          img: IMG("1556905055-8f358a7a47b2"),
-          size: "M",
-          cond: "Well-loved",
-          price: 620,
-          orig: 1790,
-          seller: 4,
-          colour: "Oatmeal",
-          desc: "A soft, slouchy cable knit for cool mornings. Genuinely well-loved and priced to match — still plenty of cosy wear left.",
-        },
-        {
-          id: 6,
-          brand: "Vero Moda",
-          title: "Blue pinstripe poplin shirt",
-          cat: "Tops",
-          img: IMG("1583496661160-fb5886a0aaaa"),
-          size: "S",
           cond: "Excellent",
           price: 740,
           orig: 1690,
           seller: 0,
-          colour: "Blue stripe",
-          desc: "Crisp cotton poplin shirt in a fine blue pinstripe. Barely worn, no fraying at the collar. A true wardrobe workhorse.",
+          colour: "Chambray blue",
+          desc: "Classic chambray shirt, snapped on the hanger. Barely worn, all buttons intact. Layers over everything.",
+        },
+        {
+          id: 4,
+          brand: "Fabindia",
+          title: "Sage cotton shirt",
+          cat: "Tops",
+          img: IMG("1523381210434-271e8be1f52b"),
+          size: "M",
+          cond: "Good",
+          price: 680,
+          orig: 1590,
+          seller: 1,
+          colour: "Sage",
+          desc: "Soft sage cotton shirt with a relaxed fit. Gently worn, freshly laundered. Photographed on my closet rail.",
+        },
+        {
+          id: 5,
+          brand: "H&M",
+          title: "Black cotton tee",
+          cat: "Tops",
+          img: IMG("1618354691373-d851c5c3a990"),
+          size: "S",
+          cond: "Well-loved",
+          price: 320,
+          orig: 990,
+          seller: 4,
+          colour: "Black",
+          desc: "An everyday black tee, laid flat so you can see it true. Well-loved and priced to match — still lots of wear left.",
+        },
+        {
+          id: 6,
+          brand: "Bewakoof",
+          title: "Graphic print tee",
+          cat: "Tops",
+          img: IMG("1583743814966-8936f5b7be1a"),
+          size: "M",
+          cond: "Good",
+          price: 420,
+          orig: 1200,
+          seller: 4,
+          colour: "Black",
+          desc: "Slogan graphic tee in soft cotton, shot flat. A little fading in the print (see photo). Comfy and casual.",
         },
         {
           id: 7,
+          brand: "Zara",
+          title: "Grey knit & denim co-ord",
+          cat: "Tops",
+          img: IMG("1556905055-8f358a7a47b2"),
+          size: "S",
+          cond: "Excellent",
+          price: 980,
+          orig: 2400,
+          seller: 3,
+          colour: "Grey & blue",
+          desc: "A cosy knit with matching light denim — flat-lay from my own wardrobe. Wear together or split them up.",
+        },
+        {
+          id: 8,
           brand: "Marks & Spencer",
-          title: "Pastel shirt trio (bundle)",
+          title: "Blue & white shirt bundle (×3)",
           cat: "Tops",
           img: IMG("1602810316693-3667c854239a"),
           size: "M",
@@ -1703,77 +1799,63 @@
           orig: 2600,
           seller: 1,
           colour: "Blue & white",
-          desc: "A bundle of three everyday shirts in soft blue and white. Gently worn, freshly laundered — a ready-made capsule.",
-        },
-        {
-          id: 8,
-          brand: "Nalli",
-          title: "Aubergine Banarasi silk saree",
-          cat: "Ethnic Wear",
-          img: IMG("1610030469983-98e550d6193c"),
-          size: "Free",
-          cond: "Excellent",
-          price: 4500,
-          orig: 9000,
-          seller: 3,
-          colour: "Aubergine",
-          desc: "Pure Banarasi silk saree in deep aubergine with a gold zari border. Worn once, stored in muslin. Includes unstitched blouse piece.",
+          desc: "Three everyday shirts in soft blue and white, folded and photographed as a set. Gently worn, all freshly pressed.",
         },
         {
           id: 9,
-          brand: "Mango",
-          title: "Burgundy wool blazer",
+          brand: "AND",
+          title: "Checked wool overshirt",
           cat: "Occasion Wear",
-          img: IMG("1483985988355-763728e1935b"),
+          img: IMG("1542060748-10c28b62716f"),
           size: "M",
           cond: "Excellent",
-          price: 2100,
-          orig: 4500,
+          price: 1200,
+          orig: 2900,
           seller: 0,
-          colour: "Burgundy",
-          desc: "A structured-yet-soft blazer in rich burgundy wool-blend. Throw it over slips or denim. Lining pristine, buttons intact.",
+          colour: "Checked",
+          desc: "A checked wool-blend overshirt — hung and photographed on my rail. Warm, smart and barely worn.",
         },
         {
           id: 10,
-          brand: "Forever New",
-          title: "Scarlet silk evening gown",
+          brand: "Marks & Spencer",
+          title: "Camel longline coat",
           cat: "Occasion Wear",
-          img: IMG("1595777457583-95e059d581b8"),
-          size: "M",
-          cond: "New with tags",
-          price: 3200,
-          orig: 6500,
-          seller: 3,
-          colour: "Scarlet",
-          desc: "A floor-sweeping scarlet gown, bias-cut for liquid movement — bought for a wedding that never happened. Tags still on.",
+          img: IMG("1445205170230-053b83016050"),
+          size: "L",
+          cond: "Good",
+          price: 1600,
+          orig: 3800,
+          seller: 2,
+          colour: "Camel",
+          desc: "A timeless camel longline coat, shown on the rack. Some softening at the cuffs, otherwise lovely for the season.",
         },
         {
           id: 11,
-          brand: "Nine Maternity",
-          title: "Blush wide-leg trousers",
-          cat: "Maternity",
-          img: IMG("1594633312681-425c7b97ccd1"),
-          size: "L",
+          brand: "Okhai",
+          title: "Cream handwoven shrug",
+          cat: "Ethnic Wear",
+          img: IMG("1434389677669-e08b4cac3105"),
+          size: "Free",
           cond: "Excellent",
-          price: 1150,
-          orig: 2900,
-          seller: 0,
-          colour: "Blush",
-          desc: "Flowing wide-leg trousers with a soft, bump-friendly waist. Wore them through the third trimester and they held up beautifully.",
+          price: 1300,
+          orig: 2800,
+          seller: 3,
+          colour: "Cream",
+          desc: "A cream handwoven cotton shrug with fringed edges — laid flat to show the weave. Worn once over a kurta.",
         },
         {
           id: 12,
-          brand: "Global Desi",
-          title: "Teal flowing maternity maxi",
+          brand: "Levi's",
+          title: "Bump-friendly straight jeans",
           cat: "Maternity",
-          img: IMG("1609357605129-26f69add5d6e"),
-          size: "Free",
-          cond: "New with tags",
-          price: 1400,
-          orig: 2800,
+          img: IMG("1560243563-062bfc001d68"),
+          size: "L",
+          cond: "Good",
+          price: 900,
+          orig: 2200,
           seller: 1,
-          colour: "Teal",
-          desc: "An empire-line maxi with room to grow, in the prettiest teal. Brand new with tags — gifted, never worn. Feather-light rayon.",
+          colour: "Mid blue",
+          desc: "Straight-leg jeans with a soft, bump-friendly waist. Comfortable through and after pregnancy. Photographed as they are.",
         },
         {
           id: 13,
@@ -1787,7 +1869,7 @@
           orig: 4200,
           seller: 2,
           colour: "Poppy red",
-          desc: "A structured top-handle bag in poppy red with a polished clasp. Barely used, corners perfect. Fits the everyday essentials.",
+          desc: "Structured top-handle bag in poppy red — my own photo on a plain surface. Barely used, corners perfect.",
         },
         {
           id: 14,
@@ -1801,21 +1883,21 @@
           orig: 5500,
           seller: 3,
           colour: "Black",
-          desc: "A quilted crossbody with a gold chain strap. Verified authentic. Light, elegant and endlessly wearable — day into evening.",
+          desc: "Quilted crossbody with a gold chain, verified authentic. Light, elegant and endlessly wearable — day into evening.",
         },
         {
           id: 15,
           brand: "Accessorize",
-          title: "Floral-print top-handle bag",
+          title: "Teal top-handle bag",
           cat: "Accessories",
-          img: IMG("1591561954557-26941169b49e"),
+          img: IMG("1594223274512-ad4803739b7c"),
           size: "One size",
           cond: "Good",
           price: 1250,
           orig: 2799,
           seller: 4,
-          colour: "Floral",
-          desc: "A romantic floral-print handbag with a structured shape. A little softening at the base, otherwise lovely. A true statement piece.",
+          colour: "Teal",
+          desc: "A teal leather-look handbag (sunglasses not included!). Slight softening at the base, otherwise great condition.",
         },
         {
           id: 16,
@@ -1829,7 +1911,7 @@
           orig: 3999,
           seller: 4,
           colour: "Cobalt floral",
-          desc: "Pointed stilettos in a bold cobalt floral. Worn indoors once — soles barely marked. Dressy, striking and surprisingly comfortable.",
+          desc: "Pointed stilettos in a bold cobalt floral, photographed on a plain backdrop. Worn indoors once — soles barely marked.",
         },
       ];
       PRODUCTS.forEach((p) => {
@@ -2075,14 +2157,37 @@
         renderExtras();
       }
 
-      /* ---------------- sell ---------------- */
+      /* ---------------- sell stepper ---------------- */
+      function photosMissing() {
+        return SLOTS.filter((s) => !sellPhotos[s.key]).map((s) => s.key);
+      }
+      function goStep(n) {
+        if (n === 2) {
+          const missing = photosMissing();
+          if (missing.length) {
+            renderPhotoSlots(missing);
+            toast("Please add all four required photos first");
+            $("photoGrid").scrollIntoView({ behavior: "smooth", block: "center" });
+            return;
+          }
+        }
+        $("panel1").classList.toggle("hidden", n !== 1);
+        $("panel2").classList.toggle("hidden", n !== 2);
+        $("stp1").classList.toggle("on", n === 1);
+        $("stp1").classList.toggle("done", n === 2);
+        $("stp2").classList.toggle("on", n === 2);
+        $("stpProg").style.width = n === 2 ? "100%" : "0";
+        const top = $("sellForm").getBoundingClientRect().top + window.scrollY - 90;
+        window.scrollTo({ top, behavior: "smooth" });
+      }
+
       function submitSell(e) {
         e.preventDefault();
-        const missing = SLOTS.filter((s) => !sellPhotos[s.key]).map((s) => s.key);
+        const missing = photosMissing();
         if (missing.length) {
+          goStep(1);
           renderPhotoSlots(missing);
-          toast("Please add all four required photos: front, back, tag & flaw");
-          $("photoGrid").scrollIntoView({ behavior: "smooth", block: "center" });
+          toast("Please add all four required photos");
           return;
         }
         const cat = $("sCat").value;
@@ -2120,8 +2225,22 @@
         sellExtras = [];
         renderPhotoSlots();
         renderExtras();
+        goStep(1);
         $("sellForm").classList.remove("hidden");
         $("sellConfirm").classList.add("hidden");
+      }
+      function openSell() {
+        // always start a fresh, step-1 form
+        if (
+          !$("sellConfirm").classList.contains("hidden") ||
+          !$("panel2").classList.contains("hidden")
+        ) {
+          // coming back after a publish or mid-flow — reset cleanly
+        }
+        go("sell");
+        $("sellForm").classList.remove("hidden");
+        $("sellConfirm").classList.add("hidden");
+        goStep(1);
       }
 
       /* ---------------- views / nav ---------------- */
@@ -2150,7 +2269,8 @@
       }
       function toggleMobile() {
         const m = $("mobileLinks");
-        m.style.display = m.style.display === "flex" ? "none" : "flex";
+        const open = m.classList.toggle("open");
+        document.querySelector(".burger").setAttribute("aria-expanded", open);
       }
       function toast(msg) {
         const t = $("toast");
