@@ -698,6 +698,375 @@
         color: var(--rose-dark);
       }
 
+      /* ---------- product chat ---------- */
+      .chat-sec {
+        border-top: 1px solid var(--line);
+        margin-top: 30px;
+        padding: 34px 0 10px;
+      }
+      .chat-intro {
+        max-width: 880px;
+        margin: 0 auto 18px;
+        text-align: center;
+      }
+      .chat-intro h2 {
+        font-family: var(--serif);
+        font-weight: 500;
+        font-size: 30px;
+        margin: 6px 0 6px;
+      }
+      .chat-intro p {
+        color: #6f635e;
+        font-size: 14px;
+        margin: 0;
+      }
+      .chat-card {
+        max-width: 880px;
+        margin: 0 auto;
+        background: var(--white);
+        border: 1px solid var(--line);
+      }
+      .chat-head {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 15px 18px;
+        border-bottom: 1px solid var(--line);
+      }
+      .chat-head .av {
+        width: 40px;
+        height: 40px;
+        border-radius: 999px;
+        background: var(--blush-2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--serif);
+        font-size: 18px;
+        color: var(--rose-dark);
+        flex: none;
+      }
+      .chat-head .who {
+        flex: 1;
+        min-width: 0;
+      }
+      .chat-head .who b {
+        font-weight: 500;
+      }
+      .chat-head .who .r {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .dot-on {
+        width: 7px;
+        height: 7px;
+        border-radius: 999px;
+        background: #6ea87f;
+        display: inline-block;
+        margin-right: 5px;
+      }
+      .chat-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 11px 18px;
+        border-bottom: 1px solid var(--line);
+        background: var(--cream-2);
+        font-size: 13px;
+      }
+      .chat-item img {
+        width: 38px;
+        height: 46px;
+        object-fit: cover;
+        border: 1px solid var(--line);
+        flex: none;
+      }
+      .chat-item .t {
+        flex: 1;
+        min-width: 0;
+      }
+      .chat-item .t b {
+        font-weight: 500;
+      }
+      .chat-item .t span {
+        display: block;
+        font-size: 11px;
+        color: var(--muted);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .chat-item .ask {
+        font-family: var(--serif);
+        font-size: 20px;
+        white-space: nowrap;
+      }
+
+      .deal-bar {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        flex-wrap: wrap;
+        padding: 13px 18px;
+        background: var(--blush);
+        border-bottom: 1px solid var(--line);
+        font-size: 13px;
+      }
+      .deal-bar.done {
+        background: #e8f0e9;
+      }
+      .deal-bar .dt {
+        flex: 1;
+        min-width: 180px;
+      }
+      .deal-bar .dt b {
+        font-family: var(--serif);
+        font-size: 19px;
+        font-weight: 600;
+      }
+      .deal-bar .dt span {
+        display: block;
+        font-size: 11px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--rose-dark);
+      }
+      .deal-bar.done .dt span {
+        color: #4e7a5c;
+      }
+      .deal-bar .btn {
+        padding: 11px 20px;
+      }
+
+      .thread {
+        padding: 18px;
+        background: var(--cream);
+        max-height: 430px;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .msg {
+        max-width: 76%;
+        border: 1px solid var(--line);
+        background: var(--white);
+        padding: 11px 14px;
+        font-size: 14px;
+        line-height: 1.6;
+        color: var(--charcoal);
+      }
+      .msg.me {
+        margin-left: auto;
+        background: var(--charcoal);
+        border-color: var(--charcoal);
+        color: #f6ede9;
+      }
+      .msg .when {
+        display: block;
+        font-size: 10px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-top: 7px;
+      }
+      .msg.me .when {
+        color: #b0a099;
+      }
+      .msg .oamt {
+        display: block;
+        font-family: var(--serif);
+        font-size: 26px;
+        line-height: 1.1;
+        margin-bottom: 4px;
+      }
+      .msg .otag {
+        display: block;
+        font-size: 10px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 2px;
+      }
+      .msg.me .otag {
+        color: #b0a099;
+      }
+      .mact {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-top: 11px;
+      }
+      .mini {
+        border: 1px solid var(--charcoal);
+        background: var(--charcoal);
+        color: #fff;
+        font-size: 11px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        padding: 8px 13px;
+        transition: 0.2s;
+      }
+      .mini:hover {
+        background: var(--rose-dark);
+        border-color: var(--rose-dark);
+      }
+      .mini.ghost {
+        background: none;
+        color: var(--charcoal);
+      }
+      .mini.ghost:hover {
+        background: var(--charcoal);
+        color: #fff;
+      }
+      .sys {
+        text-align: center;
+        font-size: 11px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--muted);
+        padding: 2px 0;
+      }
+      .typing {
+        display: inline-flex;
+        gap: 4px;
+        align-items: center;
+        padding: 13px 15px;
+      }
+      .typing i {
+        width: 6px;
+        height: 6px;
+        border-radius: 999px;
+        background: var(--blush-2);
+        animation: bob 1s infinite ease-in-out;
+      }
+      .typing i:nth-child(2) {
+        animation-delay: 0.15s;
+      }
+      .typing i:nth-child(3) {
+        animation-delay: 0.3s;
+      }
+      @keyframes bob {
+        0%,
+        60%,
+        100% {
+          transform: translateY(0);
+          opacity: 0.6;
+        }
+        30% {
+          transform: translateY(-4px);
+          opacity: 1;
+        }
+      }
+
+      .chips {
+        display: flex;
+        gap: 8px;
+        padding: 14px 18px 0;
+        flex-wrap: wrap;
+      }
+      .chip {
+        border: 1px solid var(--line);
+        background: var(--white);
+        color: var(--charcoal);
+        font-size: 12px;
+        letter-spacing: 0.03em;
+        padding: 8px 13px;
+        border-radius: 999px;
+        transition: 0.2s;
+      }
+      .chip:hover {
+        border-color: var(--rose);
+        color: var(--rose-dark);
+      }
+      .composer {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 14px 18px;
+      }
+      .composer input {
+        flex: 1;
+        min-width: 0;
+        border: 1px solid var(--line);
+        background: var(--cream);
+        font-family: inherit;
+        font-size: 14px;
+        padding: 12px 14px;
+        color: var(--charcoal);
+        outline: none;
+      }
+      .composer input:focus {
+        border-color: var(--rose);
+      }
+      .send {
+        border: none;
+        background: var(--charcoal);
+        color: #fff;
+        padding: 12px 16px;
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        font-size: 12px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        transition: 0.2s;
+      }
+      .send:hover {
+        background: var(--rose-dark);
+      }
+      .offer-box {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+        padding: 0 18px 14px;
+      }
+      .offer-box input {
+        width: 130px;
+        border: 1px solid var(--line);
+        background: var(--cream);
+        font-family: inherit;
+        font-size: 15px;
+        padding: 11px 13px;
+        color: var(--charcoal);
+        outline: none;
+      }
+      .offer-box input:focus {
+        border-color: var(--rose);
+      }
+      .offer-box .hint {
+        font-size: 12px;
+        color: var(--muted);
+        flex: 1;
+        min-width: 140px;
+      }
+      .chat-foot {
+        border-top: 1px solid var(--line);
+        padding: 11px 18px;
+        font-size: 11px;
+        color: var(--muted);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .chat-foot svg {
+        color: var(--rose);
+        flex: none;
+      }
+      @media (max-width: 560px) {
+        .msg {
+          max-width: 88%;
+        }
+        .chips {
+          flex-wrap: nowrap;
+          overflow-x: auto;
+          padding-bottom: 2px;
+        }
+        .chip {
+          white-space: nowrap;
+        }
+      }
+
       .sell-hero {
         text-align: center;
         max-width: 600px;
@@ -1054,15 +1423,33 @@
         .burger {
           display: block;
         }
+        .nav {
+          gap: 14px;
+          height: auto;
+          min-height: 62px;
+          padding: 8px 0;
+        }
+        .nav-actions {
+          gap: 15px;
+        }
+        .brand {
+          font-size: 25px;
+        }
+        .brand small {
+          white-space: nowrap;
+        }
+        .sell-btn {
+          display: none;
+        }
         .hero-grid {
           grid-template-columns: 1fr;
         }
         .hero-art {
-          min-height: 340px;
+          min-height: 320px;
           order: -1;
         }
         .hero-copy {
-          padding: 44px 0;
+          padding: 34px 0 6px;
         }
         .pd {
           grid-template-columns: 1fr;
@@ -1282,6 +1669,16 @@
             "
             >Accessories</a
           >
+          <a
+            href="#"
+            style="color: var(--rose-dark); font-weight: 600; border-bottom: none"
+            onclick="
+              openSell();
+              toggleMobile();
+              return false;
+            "
+            >＋ Sell an item</a
+          >
         </div>
       </div>
       <div class="searchbar hidden" id="searchbar">
@@ -1442,6 +1839,20 @@
         <button class="back" onclick="go('browse')">&larr; Back to the edit</button>
         <div class="pd" id="pd"></div>
       </div>
+
+      <section class="chat-sec">
+        <div class="wrap">
+          <div class="chat-intro">
+            <span class="label">Talk before you buy</span>
+            <h2>Chat with the seller</h2>
+            <p>
+              Ask about fit, fabric or flaws — make an offer, agree a price, and buy right here in
+              the thread.
+            </p>
+          </div>
+          <div class="chat-card" id="chatCard"></div>
+        </div>
+      </section>
     </main>
 
     <!-- ================= SELL ================= -->
@@ -1484,22 +1895,22 @@
             </div>
           </div>
 
-          <!-- STEP 2 · DETAILS -->
+          <!-- STEP 2 · DETAILS & PICKUP -->
           <div id="panel2" class="hidden">
             <div class="two">
               <div class="field">
-                <label>Category <span class="req-star">*</span></label
-                ><select id="sCat" required></select>
+                <label>Category <span class="req-star">*</span></label>
+                <select id="sCat" required></select>
               </div>
               <div class="field">
-                <label>Brand <span class="req-star">*</span></label
-                ><input id="sBrand" placeholder="e.g. Fabindia, Zara, W" required />
+                <label>Brand <span class="req-star">*</span></label>
+                <input id="sBrand" placeholder="e.g. Fabindia, Zara, W" required />
               </div>
             </div>
             <div class="two">
               <div class="field">
-                <label>Size <span class="req-star">*</span></label
-                ><input id="sSize" placeholder="e.g. M, 38, Free" required />
+                <label>Size <span class="req-star">*</span></label>
+                <input id="sSize" placeholder="e.g. M, 38, Free" required />
               </div>
               <div class="field">
                 <label>Condition <span class="req-star">*</span></label>
@@ -1512,26 +1923,78 @@
               </div>
             </div>
             <div class="field">
-              <label>Title <span class="req-star">*</span></label
-              ><input id="sTitle" placeholder="e.g. Olive belted midi dress" required />
+              <label>Title <span class="req-star">*</span></label>
+              <input id="sTitle" placeholder="e.g. Olive belted midi dress" required />
             </div>
             <div class="field">
-              <label>Description</label
-              ><textarea
+              <label>Description</label>
+              <textarea
                 id="sDesc"
                 placeholder="Tell buyers about the fabric, fit, why you loved it, any flaws…"
               ></textarea>
             </div>
             <div class="two">
               <div class="field">
-                <label>Your price (₹) <span class="req-star">*</span></label
-                ><input id="sPrice" type="number" min="1" placeholder="e.g. 1200" required />
+                <label>Expected Price (₹) <span class="req-star">*</span></label>
+                <input id="sExpectedPrice" type="number" min="1" placeholder="e.g. 1450" required />
+                <span class="form-note">Asking / expected selling price for the product</span>
               </div>
               <div class="field">
-                <label>Original retail (₹, optional)</label
-                ><input id="sOrig" type="number" min="1" placeholder="e.g. 3500" />
+                <label>Original Retail Price (₹, optional)</label>
+                <input id="sOrig" type="number" min="1" placeholder="e.g. 4200" />
+                <span class="form-note">Original price when bought brand new</span>
               </div>
             </div>
+
+            <!-- PICKUP & AVAILABILITY LOCATION SECTION -->
+            <div style="margin-top: 24px; padding-top: 20px; border-top: 1px dashed var(--line);">
+              <h4
+                style="
+                  font-family: var(--serif);
+                  font-size: 22px;
+                  font-weight: 500;
+                  margin: 0 0 14px;
+                  color: var(--charcoal);
+                "
+              >
+                📍 Location & Availability
+              </h4>
+              <div class="field">
+                <label>Location / City <span class="req-star">*</span></label>
+                <input id="sLocation" placeholder="e.g. Bandra West, Mumbai" required />
+              </div>
+              <div class="two">
+                <div class="field">
+                  <label>Available Day(s) <span class="req-star">*</span></label>
+                  <select id="sAvailableDays" required>
+                    <option value="">Select available day(s)</option>
+                    <option value="Everyday (Mon - Sun)">Everyday (Mon - Sun)</option>
+                    <option value="Weekdays (Mon - Fri)">Weekdays (Mon - Fri)</option>
+                    <option value="Weekends (Sat - Sun)">Weekends (Sat - Sun)</option>
+                    <option value="Mon, Wed, Fri">Mon, Wed, Fri</option>
+                    <option value="Tue, Thu, Sat">Tue, Thu, Sat</option>
+                    <option value="By Appointment">By Appointment</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>Available Time Slot <span class="req-star">*</span></label>
+                  <select id="sAvailableTime" required>
+                    <option value="">Select available time slot</option>
+                    <option value="Morning (9:00 AM - 12:00 PM)">
+                      Morning (9:00 AM - 12:00 PM)
+                    </option>
+                    <option value="Afternoon (12:00 PM - 4:00 PM)">
+                      Afternoon (12:00 PM - 4:00 PM)
+                    </option>
+                    <option value="Evening (4:00 PM - 8:00 PM)">Evening (4:00 PM - 8:00 PM)</option>
+                    <option value="Flexible (9:00 AM - 7:00 PM)">
+                      Flexible (9:00 AM - 7:00 PM)
+                    </option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
             <div class="step-nav">
               <button type="button" class="btn ghost" onclick="goStep(1)">&larr; Back</button>
               <button type="submit" class="btn">Save &amp; publish</button>
@@ -1554,9 +2017,10 @@
           </div>
           <h2>Your listing is live</h2>
           <p style="color: #6f635e">
-            It's now at the top of the edit, with your photos. We'll notify you the moment a buyer
-            messages.
+            It's now live at the top of the edit with your pickup location, address, available day &
+            time, and expected price.
           </p>
+          <div id="confirmSummary"></div>
           <div class="pd-actions" style="justify-content: center; margin-top: 18px">
             <button class="btn ghost" onclick="go('browse')">View it in the shop</button>
             <button class="btn" onclick="resetSell()">List another</button>
@@ -1914,19 +2378,74 @@
           desc: "Pointed stilettos in a bold cobalt floral, photographed on a plain backdrop. Worn indoors once — soles barely marked.",
         },
       ];
-      PRODUCTS.forEach((p) => {
+      const SAMPLE_LOCATIONS = [
+        {
+          loc: "Bandra West, Mumbai",
+          addr: "Flat 402, Hill Road, Bandra West",
+          days: "Weekdays (Mon - Fri)",
+          time: "10:00 AM - 4:00 PM",
+        },
+        {
+          loc: "Indiranagar, Bengaluru",
+          addr: "12th Main Rd, 100 Feet Rd Corner",
+          days: "Everyday (Mon - Sun)",
+          time: "12:00 PM - 6:00 PM",
+        },
+        {
+          loc: "Greater Kailash, Delhi",
+          addr: "M-Block Market Lane, House 88",
+          days: "Weekends (Sat - Sun)",
+          time: "9:00 AM - 1:00 PM",
+        },
+        {
+          loc: "Koregaon Park, Pune",
+          addr: "Lane 5, North Main Road",
+          days: "Mon, Wed, Fri",
+          time: "4:00 PM - 8:00 PM",
+        },
+        {
+          loc: "Jubilee Hills, Hyderabad",
+          addr: "Road No. 36, Villa 12",
+          days: "Flexible (9:00 AM - 7:00 PM)",
+          time: "9:00 AM - 7:00 PM",
+        },
+      ];
+
+      PRODUCTS.forEach((p, idx) => {
         if (p.img && !p.photos) p.photos = gallery(p.img);
+        const sample = SAMPLE_LOCATIONS[idx % SAMPLE_LOCATIONS.length];
+        if (!p.location) p.location = sample.loc;
+        if (!p.address) p.address = sample.addr;
+        if (!p.availableDays) p.availableDays = sample.days;
+        if (!p.availableTime) p.availableTime = sample.time;
+        if (p.expectedPrice === undefined) p.expectedPrice = p.price;
       });
       let nextId = 17;
 
       /* ---------------- state ---------------- */
       let favs = new Set();
       let state = { cat: "all", size: "all", cond: "all", sort: "new", q: "", favOnly: false };
+      let currentPid = null;
+      const CHATS = {}; // product id -> { msgs, dealPrice, sold, typing }
 
       /* ---------------- helpers ---------------- */
       const $ = (id) => document.getElementById(id);
       const money = (n) => "₹" + n.toLocaleString("en-IN");
       const uniq = (arr) => [...new Set(arr)];
+      const esc = (t) =>
+        String(t).replace(
+          /[&<>"']/g,
+          (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[m]
+        );
+      const nowStr = (d = new Date()) =>
+        d.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" });
+      const askPrice = (p) => p.expectedPrice || p.price;
+      /* pickup details are optional on a listing — fall back gracefully in chat copy */
+      const sellerOf = (p) => SELLERS[p.seller] || SELLERS[3];
+      const pLoc = (p) => p.location || "my area";
+      const pAddr = (p) => p.address || p.location || "the pickup point";
+      const pDays = (p) => (p.availableDays || "most days").toLowerCase();
+      const pTime = (p) => p.availableTime || "flexible hours";
 
       /* ---------------- filters ---------------- */
       function buildFilters() {
@@ -1986,13 +2505,25 @@
           if (state.size !== "all" && p.size !== state.size) return false;
           if (state.cond !== "all" && p.cond !== state.cond) return false;
           if (state.q) {
-            const hay = (p.brand + " " + p.title + " " + p.cat + " " + p.colour).toLowerCase();
+            const hay = (
+              p.brand +
+              " " +
+              p.title +
+              " " +
+              p.cat +
+              " " +
+              p.colour +
+              " " +
+              (p.location || "")
+            ).toLowerCase();
             if (!hay.includes(state.q.toLowerCase())) return false;
           }
           return true;
         });
-        if (state.sort === "low") list.sort((a, b) => a.price - b.price);
-        else if (state.sort === "high") list.sort((a, b) => b.price - a.price);
+        if (state.sort === "low")
+          list.sort((a, b) => (a.expectedPrice || a.price) - (b.expectedPrice || b.price));
+        else if (state.sort === "high")
+          list.sort((a, b) => (b.expectedPrice || b.price) - (a.expectedPrice || a.price));
         else list.sort((a, b) => b.id - a.id);
         return list;
       }
@@ -2010,6 +2541,7 @@
         $("grid").innerHTML = list
           .map((p) => {
             const isNew = p.cond === "New with tags";
+            const displayPrice = p.expectedPrice || p.price;
             return `<div class="card">
       <div class="imgwrap" onclick="openProduct(${p.id})">
         <img class="photo" src="${p.photos[0]}" alt="${p.title}" loading="lazy">
@@ -2020,10 +2552,10 @@
         <div class="quick">Quick view</div>
       </div>
       <div class="meta" onclick="openProduct(${p.id})">
-        <div class="brand-l">${p.brand}</div>
+        <div class="brand-l">${p.brand} <span style="font-weight:400;color:var(--muted);font-size:11px">· 📍 ${p.location}</span></div>
         <h3>${p.title}</h3>
         <div class="sub">Size ${p.size} · ${p.colour}</div>
-        <div class="price">${money(p.price)}</div>
+        <div class="price">Expected: ${money(displayPrice)}</div>
       </div>
     </div>`;
           })
@@ -2046,8 +2578,10 @@
       function openProduct(id) {
         const p = PRODUCTS.find((x) => x.id === id);
         if (!p) return;
+        currentPid = id;
         const s = SELLERS[p.seller] || SELLERS[3];
-        const off = p.orig ? Math.round((1 - p.price / p.orig) * 100) : 0;
+        const displayPrice = p.expectedPrice || p.price;
+        const off = p.orig ? Math.round((1 - displayPrice / p.orig) * 100) : 0;
         const thumbs = (p.photos || [p.img]).slice(0, 5);
         $("pd").innerHTML = `
     <div class="pd-gallery">
@@ -2057,29 +2591,45 @@
       </div>
     </div>
     <div class="pd-info">
-      <div class="brand-l">${p.brand}</div>
+      <div class="brand-l">${p.brand} <span style="font-weight:400;color:var(--muted)">· 📍 ${p.location}</span></div>
       <h1>${p.title}</h1>
-      <div class="pd-price">${money(p.price)} ${p.orig ? `<span class="pd-orig">${money(p.orig)}</span>` : ""} ${off ? `<span class="verified">· ${off}% off retail</span>` : ""}</div>
+      <div class="pd-price"><span style="font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:2px;font-weight:600">Expected Selling Price</span>${money(displayPrice)} ${p.orig ? `<span class="pd-orig">${money(p.orig)}</span>` : ""} ${off ? `<span class="verified">· ${off}% off retail</span>` : ""}</div>
       <p class="pd-desc">${p.desc}</p>
+
       <div class="pd-specs">
         <div class="row"><span>Category</span><span>${p.cat}</span></div>
         <div class="row"><span>Size</span><span>${p.size}</span></div>
         <div class="row"><span>Condition</span><span>${p.cond}</span></div>
         <div class="row"><span>Colour</span><span>${p.colour}</span></div>
+        <div class="row"><span>Expected Price</span><span><strong>${money(displayPrice)}</strong></span></div>
       </div>
-      <div class="seller">
+
+      <div style="margin-top: 18px; padding: 18px; background: var(--cream-2); border: 1px solid var(--line);">
+        <div style="font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; font-weight: 600; display: flex; align-items: center; gap: 6px;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+          Pickup Location & Availability Details
+        </div>
+        <div class="pd-specs" style="margin: 0; background: transparent; padding: 0; border: none;">
+          <div class="row"><span>Location / City</span><span>${p.location}</span></div>
+          <div class="row"><span>Available Day(s)</span><span>${p.availableDays}</span></div>
+          <div class="row"><span>Available Time Slot</span><span>${p.availableTime}</span></div>
+        </div>
+      </div>
+
+      <div class="seller" style="margin-top:20px;">
         <div class="av">${s.name[0]}</div>
         <div class="who"><b>${s.name}</b> ${s.verified ? '<span class="verified">✓ Verified</span>' : ""}<div class="r">★ ${s.rating.toFixed(1)} seller rating · usually replies within a day</div></div>
       </div>
       <div class="pd-actions">
-        <button class="btn ghost" onclick="toast('Chat opened with ${s.name} (demo)')">Message seller</button>
-        <button class="btn" onclick="toast('Added to bag (demo)')">Add to bag · ${money(p.price)}</button>
+        <button class="btn ghost" onclick="focusChat()">Message seller</button>
+        <button class="btn" onclick="toast('Added to bag (demo)')">Add to bag · ${money(displayPrice)}</button>
       </div>
       <button class="heart ${favs.has(p.id) ? "on" : ""}" style="position:static;margin-top:16px;width:auto;border-radius:0;padding:10px 14px;border:1px solid var(--line);gap:8px;background:none" onclick="toggleFav(${p.id});openProduct(${p.id})">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-4.5-9.5-9A5 5 0 0 1 12 6a5 5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9z"/></svg>
         ${favs.has(p.id) ? "Saved" : "Save for later"}
       </button>
     </div>`;
+        renderChatShell(p, s);
         go("product");
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
@@ -2087,6 +2637,292 @@
         $("pdMain").src = src;
         el.parentElement.querySelectorAll("div").forEach((d) => d.classList.remove("on"));
         el.classList.add("on");
+      }
+
+      /* ---------------- buyer ↔ seller chat ---------------- */
+      function chatFor(p) {
+        if (!CHATS[p.id]) {
+          CHATS[p.id] = {
+            msgs: [
+              {
+                from: "seller",
+                kind: "text",
+                text: `Hi! Thanks for looking at my ${p.title.toLowerCase()}. Happy to answer anything — fit, fabric, how often I wore it. Pickup is from ${pLoc(p)}.`,
+                time: nowStr(new Date(Date.now() - 40 * 60000)),
+              },
+            ],
+            dealPrice: null,
+            sold: false,
+            typing: false,
+          };
+        }
+        return CHATS[p.id];
+      }
+
+      const QUICK = [
+        {
+          q: "Is this still available?",
+          a: (p) =>
+            `Yes, still available — nobody has reserved it. It can go out for pickup from ${pLoc(p)} on ${pDays(p)}.`,
+        },
+        {
+          q: "Can you share measurements?",
+          a: (p) =>
+            `Of course. It's a size ${p.size} and true to size — bust 36", waist 30", length 44". Tell me your usual size and I'll say honestly if it'll work.`,
+        },
+        {
+          q: "Any flaws I should know about?",
+          a: (p) =>
+            `I've been upfront in the listing — it's in ${p.cond.toLowerCase()} condition. Everything there is to see is in the photos, nothing hidden.`,
+        },
+        {
+          q: "When can I collect it?",
+          a: (p) =>
+            `I'm around ${pDays(p)}, ${pTime(p)}. Free doorstep pickup also works if you'd rather not travel.`,
+        },
+      ];
+
+      function renderChatShell(p, s) {
+        const c = chatFor(p);
+        $("chatCard").innerHTML = `
+    <div class="chat-head">
+      <div class="av">${s.name[0]}</div>
+      <div class="who">
+        <b>${s.name}</b> ${s.verified ? '<span class="verified">✓ Verified</span>' : ""}
+        <div class="r"><span class="dot-on"></span>★ ${s.rating.toFixed(1)} · usually replies within a day</div>
+      </div>
+    </div>
+    <div class="chat-item">
+      <img src="${(p.photos || [p.img])[0]}" alt="${p.title}">
+      <div class="t"><b>${p.title}</b><span>${p.brand} · size ${p.size} · ${p.cond}</span></div>
+      <div class="ask">${money(askPrice(p))}</div>
+    </div>
+    <div id="dealBar"></div>
+    <div class="thread" id="thread"></div>
+    <div class="chips">
+      ${QUICK.map((q, i) => `<button class="chip" onclick="askQuick(${i})">${q.q}</button>`).join("")}
+    </div>
+    <div class="composer">
+      <input id="chatInput" placeholder="Write a message to ${s.name}…" onkeydown="if(event.key==='Enter'){event.preventDefault();sendMsg();}">
+      <button class="mini ghost" onclick="toggleOfferBox()">Make an offer</button>
+      <button class="send" onclick="sendMsg()" aria-label="Send">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12l16-8-6 16-2-6z"/></svg>Send
+      </button>
+    </div>
+    <div class="offer-box hidden" id="offerBox">
+      <input id="offerAmt" type="number" min="1" value="${Math.round((askPrice(p) * 0.9) / 10) * 10}">
+      <button class="mini" onclick="sendOffer()">Send offer</button>
+      <span class="hint">Asking ${money(askPrice(p))} — sellers here usually accept within 10–15% of it.</span>
+    </div>
+    <div class="chat-foot">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l7 3v6c0 4-3 6.5-7 9-4-2.5-7-5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+      Keep the conversation and payment on Second Story — that's what our purchase protection covers.
+    </div>`;
+        renderThread();
+      }
+
+      function renderThread() {
+        const p = PRODUCTS.find((x) => x.id === currentPid);
+        if (!p || !$("thread")) return;
+        const c = chatFor(p);
+
+        $("dealBar").innerHTML = c.sold
+          ? `<div class="deal-bar done">
+        <div class="dt"><span>Purchased</span><b>${money(c.dealPrice)}</b></div>
+        <span style="font-size:12px;color:#4e7a5c">Pickup from ${pLoc(p)} · you'll get a confirmation by email</span>
+      </div>`
+          : c.dealPrice
+            ? `<div class="deal-bar">
+        <div class="dt"><span>Price agreed with ${sellerOf(p).name.split(" ")[0]}</span><b>${money(c.dealPrice)}</b></div>
+        <button class="btn" onclick="buyNow()">Buy now · ${money(c.dealPrice)}</button>
+      </div>`
+            : "";
+
+        $("thread").innerHTML =
+          c.msgs.map((m, i) => msgHTML(m, i, c, p)).join("") +
+          (c.typing ? `<div class="msg typing"><i></i><i></i><i></i></div>` : "");
+        const t = $("thread");
+        t.scrollTop = t.scrollHeight;
+      }
+
+      function msgHTML(m, i, c, p) {
+        if (m.kind === "system") return `<div class="sys">${esc(m.text)}</div>`;
+        const me = m.from === "buyer";
+        let h = `<div class="msg ${me ? "me" : ""}">`;
+        if (m.kind === "offer" || m.kind === "counter") {
+          h += `<span class="otag">${m.kind === "offer" ? "Your offer" : "Seller's counter"}</span><span class="oamt">${money(m.amount)}</span>`;
+        }
+        h += `<div>${esc(m.text)}</div>`;
+        if (m.kind === "counter" && !c.dealPrice && !c.sold && !m.resolved) {
+          h += `<div class="mact">
+        <button class="mini" onclick="acceptCounter(${i})">Accept ${money(m.amount)}</button>
+        <button class="mini ghost" onclick="declineCounter(${i})">Not for me</button>
+      </div>`;
+        }
+        h += `<span class="when">${m.time}</span></div>`;
+        return h;
+      }
+
+      function pushMsg(msg) {
+        const p = PRODUCTS.find((x) => x.id === currentPid);
+        if (!p) return;
+        chatFor(p).msgs.push({ kind: "text", time: nowStr(), ...msg });
+        renderThread();
+      }
+
+      /* seller answers after a beat — pid is captured so navigating away can't cross threads */
+      function sellerReply(text, extra = {}, delay = 1200) {
+        const pid = currentPid;
+        const c = CHATS[pid];
+        if (!c) return;
+        c.typing = true;
+        renderThread();
+        setTimeout(() => {
+          c.typing = false;
+          c.msgs.push({ from: "seller", kind: "text", text, time: nowStr(), ...extra });
+          if (pid === currentPid) renderThread();
+        }, delay);
+      }
+
+      function askQuick(i) {
+        const p = PRODUCTS.find((x) => x.id === currentPid);
+        if (!p) return;
+        pushMsg({ from: "buyer", text: QUICK[i].q });
+        sellerReply(QUICK[i].a(p));
+      }
+
+      function sendMsg() {
+        const p = PRODUCTS.find((x) => x.id === currentPid);
+        const input = $("chatInput");
+        if (!p || !input) return;
+        const text = input.value.trim();
+        if (!text) return;
+        input.value = "";
+        pushMsg({ from: "buyer", text });
+        sellerReply(replyTo(text, p));
+      }
+
+      function replyTo(text, p) {
+        const t = text.toLowerCase();
+        if (/price|discount|less|cheap|negotiat|offer|bargain|₹|rs\b/.test(t))
+          return `I've priced it at ${money(askPrice(p))}, but I'm open — put a number in with "Make an offer" and I'll tell you straight away.`;
+        if (/size|fit|measure|length|waist|bust|small|large/.test(t))
+          return `It's a size ${p.size} and fits true to size. Happy to measure any part of it again if that helps you decide.`;
+        if (/ship|deliver|pickup|collect|courier|when|where/.test(t))
+          return `Pickup is ${pLoc(p)} (${pAddr(p)}) — I'm free ${pDays(p)}, ${pTime(p)}. Free doorstep pickup is an option too.`;
+        if (/wash|care|fabric|material|cotton|silk|shrink/.test(t))
+          return `It's held up beautifully — I always washed it gently and line-dried, no shrinking or bobbling.`;
+        if (/photo|picture|image|more pic/.test(t))
+          return `Sure — tell me which angle you'd like and I'll send it across this evening.`;
+        if (/authentic|real|fake|genuine|original/.test(t))
+          return `It's genuine, and every piece here is quality-checked by Second Story before it reaches you.`;
+        if (/hi|hello|hey|thanks|thank/.test(t))
+          return `Hello! Ask me anything about it — I'd rather you were sure before you buy.`;
+        return `Good question. It's ${p.cond.toLowerCase()} and honestly described — anything else you'd like to know before you decide?`;
+      }
+
+      /* ---- offers ---- */
+      function toggleOfferBox() {
+        const b = $("offerBox");
+        if (!b) return;
+        b.classList.toggle("hidden");
+        if (!b.classList.contains("hidden")) $("offerAmt").focus();
+      }
+
+      function sendOffer() {
+        const p = PRODUCTS.find((x) => x.id === currentPid);
+        if (!p) return;
+        const c = chatFor(p);
+        if (c.sold) return;
+        const amt = Math.round(+$("offerAmt").value);
+        if (!amt || amt < 1) {
+          toast("Enter an amount to offer");
+          return;
+        }
+        $("offerBox").classList.add("hidden");
+        pushMsg({
+          from: "buyer",
+          kind: "offer",
+          amount: amt,
+          text: `Hoping we could meet here — would that work for you?`,
+        });
+
+        const ratio = amt / askPrice(p);
+        if (ratio >= 0.88) {
+          c.dealPrice = amt;
+          sellerReply(
+            `${money(amt)} works for me — it's yours. Tap buy and I'll have it ready for pickup.`,
+            {},
+            1400
+          );
+        } else if (ratio >= 0.6) {
+          const counter = Math.round((amt + askPrice(p)) / 2 / 10) * 10;
+          sellerReply(
+            `That's a little under what I can do. Meet me at ${money(counter)} and it's yours today.`,
+            { kind: "counter", amount: counter },
+            1500
+          );
+        } else {
+          sellerReply(
+            `Sorry — that's too far below what I paid, especially in ${p.cond.toLowerCase()} condition. I could stretch to about ${money(Math.round((askPrice(p) * 0.85) / 10) * 10)} if that helps.`,
+            {},
+            1500
+          );
+        }
+      }
+
+      function acceptCounter(i) {
+        const p = PRODUCTS.find((x) => x.id === currentPid);
+        if (!p) return;
+        const c = chatFor(p);
+        const m = c.msgs[i];
+        if (!m || c.dealPrice || c.sold) return;
+        m.resolved = true;
+        c.dealPrice = m.amount;
+        pushMsg({ from: "buyer", text: `Deal — ${money(m.amount)} works.` });
+        sellerReply(`Lovely, ${money(m.amount)} it is. Tap buy whenever you're ready.`, {}, 1100);
+      }
+
+      function declineCounter(i) {
+        const p = PRODUCTS.find((x) => x.id === currentPid);
+        if (!p) return;
+        const c = chatFor(p);
+        const m = c.msgs[i];
+        if (!m || c.dealPrice || c.sold) return;
+        m.resolved = true;
+        pushMsg({ from: "buyer", text: `That's a bit more than I wanted to spend, sorry.` });
+        sellerReply(
+          `No problem at all — the listing stays up, so message me if you change your mind.`,
+          {},
+          1100
+        );
+      }
+
+      function buyNow() {
+        const p = PRODUCTS.find((x) => x.id === currentPid);
+        if (!p) return;
+        const c = chatFor(p);
+        if (!c.dealPrice || c.sold) return;
+        c.sold = true;
+        c.msgs.push({
+          kind: "system",
+          text: `Payment of ${money(c.dealPrice)} held securely by Second Story`,
+          time: nowStr(),
+        });
+        renderThread();
+        sellerReply(
+          `Payment's through, thank you! I'll have it packed and ready at ${pAddr(p)} — see you ${pDays(p)}.`,
+          {},
+          1300
+        );
+        toast(`Purchased for ${money(c.dealPrice)} (demo)`);
+      }
+
+      function focusChat() {
+        const card = $("chatCard");
+        if (!card) return;
+        card.scrollIntoView({ behavior: "smooth", block: "center" });
+        setTimeout(() => $("chatInput") && $("chatInput").focus({ preventScroll: true }), 500);
       }
 
       /* ---------------- photo upload ---------------- */
@@ -2198,6 +3034,11 @@
           sellPhotos.flaw,
           ...sellExtras,
         ];
+        const expectedPrice = +$("sExpectedPrice").value;
+        const location = $("sLocation").value.trim();
+        const availableDays = $("sAvailableDays").value;
+        const availableTime = $("sAvailableTime").value;
+
         const p = {
           id: nextId++,
           brand: $("sBrand").value.trim() || "Unbranded",
@@ -2205,8 +3046,12 @@
           cat,
           size: $("sSize").value.trim(),
           cond: $("sCond").value,
-          price: +$("sPrice").value,
+          price: expectedPrice,
+          expectedPrice: expectedPrice,
           orig: +$("sOrig").value || 0,
+          location: location,
+          availableDays: availableDays,
+          availableTime: availableTime,
           seller: 3,
           colour: "As pictured",
           desc: $("sDesc").value.trim() || "Listed by a Second Story seller.",
@@ -2215,6 +3060,21 @@
         PRODUCTS.push(p);
         buildFilters();
         buildCats();
+
+        $("confirmSummary").innerHTML = `
+          <div style="background: var(--cream-2); border: 1px solid var(--line); padding: 18px; margin: 20px 0; text-align: left; font-size: 13px;">
+            <div style="font-family: var(--serif); font-size: 18px; font-weight: 600; color: var(--charcoal); margin-bottom: 8px;">
+              ${p.brand} — ${p.title}
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 6px; color: var(--charcoal);">
+              <div>💰 <strong>Expected Price:</strong> ${money(p.expectedPrice)} ${p.orig ? `(Original: ${money(p.orig)})` : ""}</div>
+              <div>📍 <strong>Location:</strong> ${p.location}</div>
+              <div>📅 <strong>Available Days:</strong> ${p.availableDays}</div>
+              <div>⏰ <strong>Available Time Slot:</strong> ${p.availableTime}</div>
+            </div>
+          </div>
+        `;
+
         $("sellForm").classList.add("hidden");
         $("sellConfirm").classList.remove("hidden");
         window.scrollTo({ top: 0, behavior: "smooth" });
